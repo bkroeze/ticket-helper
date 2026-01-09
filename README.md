@@ -1,6 +1,8 @@
-# Ticker Helpers
+# Ticket Helper
 
-Scripts to enhance the  [ticket](https://github.com/wedow/ticket) cli ticketing system.
+Copyright 2026 Bruce Kroeze, [MIT license](./LICENSE).
+
+A script to enhance the  [ticket](https://github.com/wedow/ticket) cli ticketing system.
 
 ## Scripts
 
@@ -25,44 +27,40 @@ Entrypoint:
 
 Golang, using promptui for picklists, and cobra for the command management.
 
-## Usage notes
+## Installation
 
-If the command is complete, e.g. `tkh pri tk-123 1`, then no interactive prompt is needed.
+### Prerequisites
 
-## TK Reference
+- Go 1.21 or later
+- The [ticket](https://github.com/wedow/ticket) CLI system installed and configured
 
-tk - minimal ticket system with dependency tracking
+### Install via Go
 
-Usage: tk <command> [args]
+```bash
+go install github.com/0xbeedao/ticket-helper@latest
+```
 
-Commands:
-  create [title] [options] Create ticket, prints ID
-    -d, --description      Description text
-    --design               Design notes
-    --acceptance           Acceptance criteria
-    -t, --type             Type (bug|feature|task|epic|chore) [default: task]
-    -p, --priority         Priority 0-4, 0=highest [default: 2]
-    -a, --assignee         Assignee
-    --external-ref         External reference (e.g., gh-123, JIRA-456)
-    --parent               Parent ticket ID
-  start <id>               Set status to in_progress
-  close <id>               Set status to closed
-  reopen <id>              Set status to open
-  status <id> <status>     Update status (open|in_progress|closed)
-  dep <id> <dep-id>        Add dependency (id depends on dep-id)
-  dep tree [--full] <id>   Show dependency tree (--full disables dedup)
-  undep <id> <dep-id>      Remove dependency
-  link <id> <id> [id...]   Link tickets together (symmetric)
-  unlink <id> <target-id>  Remove link between tickets
-  ls [--status=X]          List tickets
-  ready                    List open/in-progress tickets with deps resolved
-  blocked                  List open/in-progress tickets with unresolved deps
-  closed [--limit=N]       List recently closed tickets (default 20, by mtime)
-  show <id>                Display ticket
-  edit <id>                Open ticket in $EDITOR
-  add-note <id> [text]     Append timestamped note (or pipe via stdin)
-  query [jq-filter]        Output tickets as JSON, optionally filtered
-  migrate-beads            Import tickets from .beads/issues.jsonl
+This will install the `tkh` binary to your `$GOPATH/bin` directory (or `$HOME/go/bin` by default). Make sure this directory is in your `PATH`.
 
-Tickets stored as markdown files in .tickets/
-Supports partial ID matching (e.g., 'tk show 5c4' matches 'nw-5c46')
+### Build from Source
+
+1. Clone the repository:
+```bash
+git clone https://github.com/0xbeedao/ticket-helper.git
+cd ticket-helper
+```
+
+2. Build the binary:
+```bash
+go build -o tkh .
+```
+
+Or using [just](https://github.com/casey/just) (if installed):
+```bash
+just build
+```
+
+3. Move the `tkh` binary to a directory in your `PATH`, for example:
+```bash
+sudo mv tkh /usr/local/bin/
+```

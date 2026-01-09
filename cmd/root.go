@@ -7,6 +7,9 @@ import (
 	"github.com/spf13/cobra"
 )
 
+// Version is set via ldflags at build time: -ldflags "-X github.com/ticket-helpers/tkh/cmd.Version=1.0.0"
+var Version = "dev"
+
 var rootCmd = &cobra.Command{
 	Use:   "tkh",
 	Short: "Interactive helpers for the tk ticket system",
