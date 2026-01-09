@@ -45,11 +45,11 @@ func ListOpen() ([]Ticket, error) {
 }
 
 // parseTicketList parses tk ls output into Ticket slices.
-// Format: "th-xxxx  [Pn][status] - Title here"
+// Format: "th-xxxx  [status] - Title here" or "th-xxxx  [Pn][status] - Title here"
 func parseTicketList(output string, allowedStatuses []string) ([]Ticket, error) {
 	var tickets []Ticket
-	// Pattern: ID [Pn][status] - Title
-	re := regexp.MustCompile(`^(\S+)\s+\[P\d\]\[(\w+)\]\s+-\s+(.+)$`)
+	// Pattern: ID [status] - Title or ID [Pn][status] - Title
+	re := regexp.MustCompile(`^(\S+)\s+(?:\[P\d\])?\[(\w+)\]\s+-\s+(.+)$`)
 
 	scanner := bufio.NewScanner(strings.NewReader(output))
 	for scanner.Scan() {

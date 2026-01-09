@@ -58,6 +58,27 @@ th-5678  [P2][open] - Another valid ticket`,
 				{ID: "th-5678", Title: "Another valid ticket"},
 			},
 		},
+		{
+			name: "tk ls format without priority",
+			input: `th-1234  [open] - First ticket
+th-5678  [in_progress] - Second ticket
+th-9abc  [closed] - Third ticket`,
+			allowedStatuses: []string{"open", "in_progress"},
+			want: []Ticket{
+				{ID: "th-1234", Title: "First ticket"},
+				{ID: "th-5678", Title: "Second ticket"},
+			},
+		},
+		{
+			name: "mixed formats with and without priority",
+			input: `th-1234  [P1][open] - With priority
+th-5678  [open] - Without priority`,
+			allowedStatuses: []string{"open"},
+			want: []Ticket{
+				{ID: "th-1234", Title: "With priority"},
+				{ID: "th-5678", Title: "Without priority"},
+			},
+		},
 	}
 
 	for _, tt := range tests {
